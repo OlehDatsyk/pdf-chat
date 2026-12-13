@@ -1,5 +1,9 @@
 # 📚 PDF Chat - AI-Powered RAG Application
 
+> **Live demo:** [pdf-chat-u89w.onrender.com](https://pdf-chat-u89w.onrender.com) · **Repository:** [OlehDatsyk/pdf-chat](https://github.com/OlehDatsyk/pdf-chat)
+>
+> Hosted on Render's free plan, so the first visit after a quiet spell can take up to a minute while the service wakes up.
+
 **PDF Chat** is a production-ready, ChatGPT-style application that lets you upload PDF
 documents and have grounded, cited conversations with them using **Retrieval-Augmented
 Generation (RAG)**. It's built with **FastAPI**, **LangChain**, **FAISS**, and the
