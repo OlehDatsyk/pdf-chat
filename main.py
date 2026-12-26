@@ -89,17 +89,17 @@ app.include_router(chat.router)
 
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
 async def index(request: Request) -> HTMLResponse:
-    return templates.TemplateResponse("index.html", {"request": request, "app_name": settings.app_name})
+    return templates.TemplateResponse(request, "index.html", {"app_name": settings.app_name})
 
 
 @app.get("/upload", response_class=HTMLResponse, include_in_schema=False)
 async def upload_page(request: Request) -> HTMLResponse:
-    return templates.TemplateResponse("upload.html", {"request": request, "app_name": settings.app_name})
+    return templates.TemplateResponse(request, "upload.html", {"app_name": settings.app_name})
 
 
 @app.get("/chat", response_class=HTMLResponse, include_in_schema=False)
 async def chat_page(request: Request) -> HTMLResponse:
-    return templates.TemplateResponse("chat.html", {"request": request, "app_name": settings.app_name})
+    return templates.TemplateResponse(request, "chat.html", {"app_name": settings.app_name})
 
 
 # ---------------------------------------------------------------------------
