@@ -11,8 +11,8 @@ Generation (RAG)**. It's built with **FastAPI**, **LangChain**, **FAISS**, and t
 with a polished, responsive, dark-mode-ready web UI.
 
 ![Python](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white)
-![LangChain](https://img.shields.io/badge/LangChain-0.3-1C3C3C)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.168-009688?logo=fastapi&logoColor=white)
+![LangChain](https://img.shields.io/badge/LangChain-1.x-1C3C3C)
 ![FAISS](https://img.shields.io/badge/FAISS-vector--search-4267B2)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
