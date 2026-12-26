@@ -84,3 +84,14 @@ def test_openapi_schema_available(client):
     assert response.status_code == 200
     schema = response.json()
     assert schema["info"]["title"]
+
+
+def test_create_conversation_sets_timestamps(client):
+    created = client.post("/api/conversations", json={})
+    assert created.status_code == 201
+    body = created.json()
+    assert body["created_at"] and body["updated_at"]
+
+    listed = client.get("/api/conversations")
+    assert listed.status_code == 200
+    assert body["id"] in [c["id"] for c in listed.json()["conversations"]]
