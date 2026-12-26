@@ -197,7 +197,7 @@ and surviving server restarts since it's stored in the database.
 PDF Upload
    │
    ▼
-Text Extraction (services/pdf_loader.py - pypdf / PyPDF2 / LangChain PyPDFLoader)
+Text Extraction (services/pdf_loader.py - pypdf / LangChain PyPDFLoader)
    │
    ▼
 Chunking (services/chunking_service.py - RecursiveCharacterTextSplitter)

@@ -3,9 +3,8 @@ services/pdf_loader.py
 -----------------------
 Handles extraction of text (and basic metadata) from uploaded PDF
 files. Uses LangChain Community's `PyPDFLoader` (backed by `pypdf`)
-as the primary extraction path, with a `PyPDF2`-based fallback so the
-application keeps working even if one of the two backends struggles
-with a malformed PDF.
+as the primary extraction path, with `pypdf` called directly as a
+fallback.
 """
 
 from __future__ import annotations
@@ -18,7 +17,6 @@ from typing import List
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_core.documents import Document as LCDocument
 from pypdf import PdfReader as PypdfReader
-from PyPDF2 import PdfReader as PyPDF2Reader
 
 logger = logging.getLogger(__name__)
 
@@ -68,16 +66,6 @@ def _extract_with_pypdf(file_path: Path) -> ExtractedPDF:
     return ExtractedPDF(pages=pages, page_count=len(pages))
 
 
-def _extract_with_pypdf2(file_path: Path) -> ExtractedPDF:
-    """Tertiary fallback extraction path using PyPDF2."""
-    reader = PyPDF2Reader(str(file_path))
-    pages = [
-        ExtractedPage(page_number=i + 1, text=page.extract_text() or "")
-        for i, page in enumerate(reader.pages)
-    ]
-    return ExtractedPDF(pages=pages, page_count=len(pages))
-
-
 def extract_pdf_text(file_path: Path) -> ExtractedPDF:
     """
     Extract text from a PDF file, trying multiple backends in order of
@@ -87,7 +75,7 @@ def extract_pdf_text(file_path: Path) -> ExtractedPDF:
     """
     errors: list[str] = []
 
-    for extractor in (_extract_with_langchain, _extract_with_pypdf, _extract_with_pypdf2):
+    for extractor in (_extract_with_langchain, _extract_with_pypdf):
         try:
             result = extractor(file_path)
             if not result.is_empty():
