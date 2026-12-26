@@ -11,7 +11,6 @@ Supports uploading multiple PDFs in a single request.
 from __future__ import annotations
 
 import logging
-import shutil
 import uuid
 from pathlib import Path
 from typing import List
@@ -25,7 +24,7 @@ from models import Document
 from schemas import DocumentListResponse, DocumentResponse
 from services.chunking_service import chunk_document
 from services.pdf_loader import PDFExtractionError, extract_pdf_text, validate_pdf_header
-from services.vector_store import add_document_chunks, delete_document as delete_from_vector_store
+from services.vector_store import add_document_chunks
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/upload", tags=["Upload"])
