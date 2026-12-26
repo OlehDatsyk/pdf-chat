@@ -133,7 +133,7 @@ def upload_pdfs(
     Upload one or more PDF files. Each file is:
       1. Validated (extension, magic bytes, size limit)
       2. Saved to disk under `data/uploads/`
-      3. Text-extracted (pypdf / PyPDF2, via LangChain's PyPDFLoader)
+      3. Text-extracted (pypdf, via LangChain's PyPDFLoader)
       4. Chunked (RecursiveCharacterTextSplitter)
       5. Embedded and stored in the shared FAISS vector store
       6. Recorded in the database with a `ready` or `failed` status

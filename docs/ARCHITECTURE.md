@@ -38,7 +38,7 @@ This document expands on the high-level architecture summarized in the root `REA
 2. `routers/upload.py` validates extension, magic bytes, and size.
 3. The file is streamed to disk under `data/uploads/<uuid>.pdf`.
 4. `services/pdf_loader.py` extracts text per page (LangChain `PyPDFLoader`,
-   falling back to `pypdf` then `PyPDF2` if needed).
+   falling back to `pypdf` directly if needed).
 5. `services/chunking_service.py` splits each page's text into overlapping
    chunks using `RecursiveCharacterTextSplitter`, attaching
    `document_id` / `document_name` / `page` / `chunk_index` metadata.
